@@ -36,7 +36,7 @@
 <div id="adminPanel" class="hidden"><p id="adminWelcome" class="muted"></p><button class="btn" id="refresh">↻ Atualizar participantes</button><button class="btn gold" id="logout">Sair</button><p id="adminStatus" class="status" role="status"></p><div class="table-wrap"><table><thead><tr><th>Nº</th><th>Participante / recado</th><th>Valor</th><th>Comprovante</th><th>Validação</th></tr></thead><tbody id="entries"></tbody></table></div></div>
 </section><footer class="footer">Feito com ♥ por Jenifer & Maicon · Operação Lua de Mel</footer></main>
 <script>
-const CONFIG={supabaseUrl:"https://lopbnbppblfgpsvkorvw.supabase.co",supabasePublishableKey:"sb_publishable_5M2PpBl9BzZ3a0aI6TGAjg_UXPiLRCH",pixKey:"19971550458"};
+const CONFIG={supabaseUrl:"https://lopbnbppblfgpsvkorvw.supabase.co",supabasePublishableKey:"sb_publishable_72YBsBsBUnK9OLwAt5mI2w_Qu37Cfgq",pixKey:"19971550458"};
 const client=window.supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabasePublishableKey);
 const $=id=>document.getElementById(id);let selectedValue=null;let currentSession=null;
 document.querySelectorAll(".meme").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".meme").forEach(x=>x.classList.remove("active"));b.classList.add("active");selectedValue=Number(b.dataset.value);$("amount").value=selectedValue;}));
