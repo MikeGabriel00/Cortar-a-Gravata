@@ -63,7 +63,11 @@ $("submit").addEventListener("click",async()=>{
 $("login").addEventListener("click",async()=>{
  $("loginStatus").textContent="Entrando...";
  const {data,error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
- if(error){$("loginStatus").textContent="Falha no login. Confira os dados e se o e-mail está autorizado.";return;}
+ if (error) {
+  $("loginStatus").textContent =
+    "Erro do Supabase: " + error.message;
+  return;
+ }
  currentSession=data.session;await showAdmin();
 });
 async function showAdmin(){
