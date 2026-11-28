@@ -1,100 +1,698 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Operação Lua de Mel ❤️ — Jenifer & Maicon</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Sorteio dos Noivos ❤️</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-:root{--cream:#f8f6ef;--olive:#596747;--dark:#35452f;--gold:#c5a15c;--border:#e8e3d7;--text:#393c32;--muted:#858477}
-*{box-sizing:border-box}body{margin:0;padding:22px 14px 45px;background:var(--cream);color:var(--text);font-family:'DM Sans',sans-serif}.container{max-width:760px;margin:auto}.card{background:#fff;border:1px solid #e8d6a9;border-radius:20px;padding:24px;margin:0 0 16px;box-shadow:0 8px 35px #3c3c280b}.hero{text-align:center;background:linear-gradient(145deg,#fff,#f5f2e8)}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:bold}h1,h2{font-family:'Playfair Display',serif;color:var(--dark)}h1{font-size:clamp(28px,6vw,40px);margin:12px 0}.couple{font:italic 24px 'Playfair Display',serif;color:var(--gold)}.muted,.notice{color:var(--muted);font-size:13px;line-height:1.65}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.meme{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#fff;cursor:pointer;text-align:left;padding:0;color:var(--text)}.meme img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}.meme span{display:block;padding:12px;font-weight:700;font-size:14px}.meme small{display:block;color:var(--olive);font-weight:500;margin-top:5px}.meme.active{outline:3px solid var(--gold);background:#f9f6ed}label{display:block;font-size:12px;font-weight:700;margin:16px 0 6px}input,textarea{width:100%;padding:13px;border:1px solid var(--border);border-radius:10px;font:inherit}input[type=file]{padding:10px}button,.btn{border:0;border-radius:11px;padding:14px 16px;background:var(--olive);color:white;font-weight:700;cursor:pointer;font:inherit}.btn{display:block;width:100%;margin-top:14px}.gold{background:var(--gold)}button:disabled{opacity:.5;cursor:not-allowed}.pix{background:#f8f7f1;border:1px dashed var(--gold);border-radius:12px;padding:16px;text-align:center;overflow-wrap:anywhere}.hidden{display:none!important}.status{margin-top:12px;white-space:pre-wrap;font-size:13px}.ticket{background:linear-gradient(145deg,#35452f,#657650);color:white;text-align:center;padding:24px;border-radius:16px}.ticket strong{font:56px 'Playfair Display',serif;color:#f1d99e}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--border);vertical-align:top}th{color:var(--dark)}.footer{text-align:center;font-size:11px;color:var(--muted);padding:18px}
-@media(max-width:420px){.card{padding:18px}.grid{gap:8px}.meme span{font-size:12px;padding:9px}}
-</style></head>
-<body><main class="container">
-<header class="card hero"><p class="eyebrow">UMA CELEBRAÇÃO DE AMOR</p><div style="font-size:54px">👔💍</div><h1>Corte a Gravata dos Noivos!</h1><p class="couple">Jenifer & Maicon</p><p class="muted">Ajude nossa lua de mel, envie o comprovante do Pix e receba um número da sorte para concorrer a um jantar especial. Números disponíveis: 0 a 200.</p></header>
 
-<section class="card" id="publicForm">
-<h2>✦ Escolha sua contribuição</h2><p class="muted">Escolha uma opção e faça o Pix. A participação só será validada após conferência do pagamento pelos noivos.</p>
-<div class="grid">
-<button class="meme" data-value="20"><img src="meme-20.png" alt="Maicon exibindo uma cueca"><span>R$ 20 <small>🩲 Para comprar a cueca nova do noivo</small></span></button>
-<button class="meme" data-value="50"><img src="meme-50.png" alt="Maicon jogando videogame"><span>R$ 50 <small>🎮 Para ajudar o noivo a comprar o GTA 6</small></span></button>
-<button class="meme" data-value="100"><img src="meme-100.png" alt="Jenifer com vestido e carteira vazia"><span>R$ 100 <small>👰 Para ajudar a pagar o vestido da noiva</small></span></button>
-<button class="meme" data-value="200"><img src="meme-200.png" alt="Jenifer com bastão de espuma e Maicon assustado"><span>R$ 200 <small>🩷 Para comprar um bastão de espuma pra noiva assustar o noivo</small></span></button>
-</div>
-<label for="amount">Valor da contribuição (R$)</label><input id="amount" type="number" min="1" max="100000" step=".01" placeholder="Escolha um meme ou digite outro valor">
-<div class="pix" style="margin-top:16px"><p class="muted">Chave Pix (confira os dados no seu banco antes de pagar)</p><strong id="pixKey">19971550458</strong><button class="btn gold" id="copyPix" type="button">📋 Copiar chave Pix</button><p class="muted">Recebedor: Maicon Gabriel · Confirme o nome do destinatário no aplicativo bancário.</p></div>
-<label for="guestName">Nome completo *</label><input id="guestName" maxlength="100" required placeholder="Seu nome completo">
-<label for="message">Recadinho para os noivos</label><textarea id="message" maxlength="300" rows="3" placeholder="Felicidades ao casal! ❤️"></textarea>
-<label for="receipt">Comprovante do Pix (JPG, PNG ou PDF; até 5 MB) *</label><input id="receipt" type="file" accept="image/jpeg,image/png,application/pdf" required>
-<p class="notice">Seu comprovante será enviado para armazenamento privado e poderá ser visto pelos noivos após o login. Não envie documentos além do comprovante de pagamento.</p>
-<button class="btn" id="submit" type="button">🎟️ Enviar comprovante e solicitar número</button><p class="status" id="publicStatus" role="status"></p>
+<style>
+:root {
+  --cream: #f8f6ef;
+  --olive: #596747;
+  --dark: #35452f;
+  --gold: #c5a15c;
+  --border: #e8e3d7;
+  --text: #393c32;
+  --muted: #858477;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px 12px;
+  background: var(--cream);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+main { max-width: 900px; margin: auto; }
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 16px;
+}
+
+.hero {
+  text-align: center;
+  background: linear-gradient(145deg, white, #f5f2e8);
+}
+
+h1, h2 { color: var(--dark); }
+h1 { font-size: clamp(28px, 6vw, 42px); }
+.couple { color: var(--gold); font-size: 24px; }
+.muted { color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+label {
+  display: block;
+  margin: 15px 0 6px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font: inherit;
+  background: white;
+}
+
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 15px;
+  background: var(--olive);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled { opacity: .45; cursor: not-allowed; }
+
+.btn { width: 100%; margin-top: 12px; }
+.gold { background: var(--gold); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.flower {
+  text-align: left;
+  min-height: 105px;
+  background: white;
+  color: var(--text);
+  border: 1px solid var(--border);
+  line-height: 1.4;
+}
+
+.flower strong, .flower small { display: block; }
+.flower small { color: var(--muted); margin-top: 5px; }
+.flower.selected { outline: 3px solid var(--gold); }
+.flower:disabled { background: #e6e5e1; opacity: .55; }
+
+.pix {
+  margin-top: 18px;
+  padding: 16px;
+  text-align: center;
+  background: #f8f7f1;
+  border: 1px dashed var(--gold);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.status { white-space: pre-wrap; font-size: 13px; line-height: 1.6; }
+.hidden { display: none !important; }
+.table-wrap { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+td, th { text-align: left; padding: 9px; border-bottom: 1px solid var(--border); }
+
+.winner {
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--dark);
+  color: white;
+  text-align: center;
+}
+.winner h2, .winner p { color: white; }
+.winner strong { color: #f1d99e; font-size: 30px; }
+
+footer { text-align: center; padding: 20px; color: var(--muted); }
+
+@media(max-width: 450px) {
+  .card { padding: 15px; }
+  .grid { gap: 7px; }
+  .flower { padding: 9px; font-size: 12px; }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header class="card hero">
+  <div style="font-size:48px">🌷💍🌼</div>
+  <p class="muted">UMA CELEBRAÇÃO DE AMOR</p>
+  <h1>O Sorteio dos Noivos</h1>
+  <p class="couple">Jenifer &amp; Maicon</p>
+  <p class="muted">
+    Escolha sua flor, faça o Pix e envie o comprovante.
+    Cada flor poderá ser escolhida por apenas uma pessoa.
+    Os noivos confirmarão os pagamentos antes do sorteio.
+  </p>
+</header>
+
+<section class="card" id="publicPanel">
+  <h2>🌸 Escolha sua flor da sorte</h2>
+  <p class="muted">
+    Selecione uma categoria e escolha o valor que deseja contribuir.
+    Depois, escolha uma flor disponível.
+  </p>
+
+  <label for="category">Categoria</label>
+  <select id="category">
+    <option value="1">Categoria 1 — R$ 30 a R$ 60</option>
+    <option value="2">Categoria 2 — R$ 70 a R$ 110</option>
+    <option value="3">Categoria 3 — R$ 120 ou mais</option>
+  </select>
+
+  <label for="amount">Valor do Pix (R$)</label>
+  <input id="amount" type="number" min="30" max="60"
+         step="0.01" placeholder="Digite o valor">
+
+  <p id="rangeText" class="muted">
+    Valor permitido: R$ 30 a R$ 60.
+  </p>
+
+  <label for="searchFlower">Procurar uma flor</label>
+  <input id="searchFlower" placeholder="Digite o nome da flor">
+
+  <div id="flowers" class="grid">Carregando flores...</div>
+  <p id="selectedFlower" class="muted">Nenhuma flor selecionada.</p>
+
+  <div class="pix">
+    <p class="muted">Chave Pix</p>
+    <strong id="pixKey">19971550458</strong>
+    <button type="button" id="copyPix" class="btn gold">
+      📋 Copiar chave Pix
+    </button>
+    <p class="muted">
+      Recebedor: Maicon Gabriel.<br>
+      Confira o nome do destinatário no seu banco antes de pagar.
+    </p>
+  </div>
+
+  <label for="guestName">Nome completo *</label>
+  <input id="guestName" maxlength="100" placeholder="Seu nome completo">
+
+  <label for="message">Recadinho para os noivos</label>
+  <textarea id="message" maxlength="300" rows="3"
+    placeholder="Felicidades ao casal! ❤️"></textarea>
+
+  <label for="receipt">Comprovante Pix *</label>
+  <input id="receipt" type="file"
+    accept="image/jpeg,image/png,application/pdf">
+
+  <p class="muted">
+    Arquivos permitidos: JPG, PNG ou PDF de até 5 MB.
+    A inscrição ficará pendente até os noivos conferirem o pagamento.
+  </p>
+
+  <button id="submitEntry" class="btn">
+    🌷 Enviar comprovante e reservar flor
+  </button>
+
+  <p id="publicStatus" class="status" role="status"></p>
 </section>
 
-<section class="card"><h2>🔐 Área dos noivos</h2><p class="muted">Somente os e-mails autorizados no banco de dados podem entrar. As contas precisam ser criadas previamente no Supabase Auth pelo administrador do projeto.</p>
-<div id="loginPanel"><label for="email">E-mail autorizado</label><input id="email" type="email" autocomplete="username" placeholder="E-mail do noivo ou da noiva"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" placeholder="Senha da conta"><button class="btn" id="login">Entrar</button><p id="loginStatus" class="status" role="status"></p></div>
-<div id="adminPanel" class="hidden"><p id="adminWelcome" class="muted"></p><button class="btn" id="refresh">↻ Atualizar participantes</button><button class="btn gold" id="logout">Sair</button><p id="adminStatus" class="status" role="status"></p><div class="table-wrap"><table><thead><tr><th>Nº</th><th>Participante / recado</th><th>Valor</th><th>Comprovante</th><th>Validação</th></tr></thead><tbody id="entries"></tbody></table></div></div>
-</section><footer class="footer">Feito com ♥ por Jenifer & Maicon · Operação Lua de Mel</footer></main>
+<section class="card">
+  <h2>🔐 Área dos noivos</h2>
+  <p class="muted">
+    Somente contas autorizadas no Supabase poderão visualizar
+    os participantes, conferir pagamentos e realizar o sorteio.
+  </p>
+
+  <div id="loginPanel">
+    <label for="email">E-mail autorizado</label>
+    <input id="email" type="email" autocomplete="username">
+
+    <label for="password">Senha</label>
+    <input id="password" type="password" autocomplete="current-password">
+
+    <button id="login" class="btn">Entrar</button>
+    <p id="loginStatus" class="status"></p>
+  </div>
+
+  <div id="adminPanel" class="hidden">
+    <p id="welcome" class="muted"></p>
+
+    <button id="refresh" class="btn">↻ Atualizar participantes</button>
+    <button id="draw" class="btn gold">🎲 Sortear ganhador</button>
+    <button id="logout" class="btn">Sair</button>
+
+    <p id="adminStatus" class="status"></p>
+    <div id="winner" class="winner hidden"></div>
+
+    <h3>Participantes</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Participante / recado</th>
+            <th>Flor</th>
+            <th>Valor</th>
+            <th>Comprovante</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="entries"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Feito com ♥ por Jenifer &amp; Maicon<br>
+  O Sorteio dos Noivos
+</footer>
+</main>
+
 <script>
 const CONFIG = {
   supabaseUrl: "https://xxrdovzmtilmltxdagls.supabase.co",
   supabasePublishableKey: "sb_publishable_72YBsBsBUnK9OLwAt5mI2w_Qu37Cfgq",
   pixKey: "19971550458"
 };
-const client=window.supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabasePublishableKey);
-const $=id=>document.getElementById(id);let selectedValue=null;let currentSession=null;
-document.querySelectorAll(".meme").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".meme").forEach(x=>x.classList.remove("active"));b.classList.add("active");selectedValue=Number(b.dataset.value);$("amount").value=selectedValue;}));
-$("amount").addEventListener("input",()=>{selectedValue=null;document.querySelectorAll(".meme").forEach(x=>x.classList.remove("active"));});
-$("copyPix").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(CONFIG.pixKey);$("copyPix").textContent="✓ Chave copiada";}catch(e){$("publicStatus").textContent="Não foi possível copiar automaticamente. Copie a chave exibida acima."; }});
-$("submit").addEventListener("click",async()=>{
- const status=$("publicStatus"),file=$("receipt").files[0],name=$("guestName").value.trim(),amount=Number($("amount").value);
- status.textContent="";
- if(name.length<3){status.textContent="Informe seu nome completo.";return;}
- if(!Number.isFinite(amount)||amount<=0){status.textContent="Informe um valor válido.";return;}
- if(!file){status.textContent="Anexe o comprovante do Pix.";return;}
- if(!["image/jpeg","image/png","application/pdf"].includes(file.type)||file.size>5*1024*1024){status.textContent="Arquivo inválido. Use JPG, PNG ou PDF de até 5 MB.";return;}
- $("submit").disabled=true;status.textContent="Enviando comprovante...";
- try{
-   const path=crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-   const upload=await client.storage.from("receipts").upload(path,file,{contentType:file.type,upsert:false});
-   if(upload.error)throw upload.error;
-   const {data,error}=await client.from("raffle_entries").insert({guest_name:name,message:$("message").value.trim()||null,amount,receipt_path:path}).select("ticket_number").single();
-   if(error)throw error;
-   status.textContent="Comprovante enviado! Seu número solicitado é "+data.ticket_number+". Guarde esse número. A participação depende da conferência do Pix pelos noivos.";
- }catch(e){status.textContent="Não foi possível registrar: "+(e.message||"erro inesperado")+". Se o arquivo foi enviado, não envie repetidamente; avise os noivos para verificarem o painel.";}
- finally{$("submit").disabled=false;}
+
+const db = window.supabase.createClient(
+  CONFIG.supabaseUrl,
+  CONFIG.supabasePublishableKey
+);
+
+const $ = id => document.getElementById(id);
+let flowers = [];
+let selectedFlowerId = null;
+
+const money = value => Number(value).toLocaleString("pt-BR", {
+  style: "currency",
+  currency: "BRL"
 });
-$("login").addEventListener("click",async()=>{
- $("loginStatus").textContent="Entrando...";
- const {data,error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
- if (error) {
-  $("loginStatus").textContent =
-    "Erro do Supabase: " + error.message;
-  return;
- }
- currentSession=data.session;await showAdmin();
+
+function setCategory() {
+  const category = Number($("category").value);
+  const amount = $("amount");
+
+  amount.value = "";
+
+  if (category === 1) {
+    amount.min = "30";
+    amount.max = "60";
+    $("rangeText").textContent = "Valor permitido: R$ 30 a R$ 60.";
+  } else if (category === 2) {
+    amount.min = "70";
+    amount.max = "110";
+    $("rangeText").textContent = "Valor permitido: R$ 70 a R$ 110.";
+  } else {
+    amount.min = "120";
+    amount.removeAttribute("max");
+    $("rangeText").textContent = "Valor mínimo: R$ 120, sem limite máximo.";
+  }
+
+  selectedFlowerId = null;
+  renderFlowers();
+}
+
+function validAmount() {
+  const category = Number($("category").value);
+  const amount = Number($("amount").value);
+
+  if (!Number.isFinite(amount)) return false;
+
+  if (category === 1) return amount >= 30 && amount <= 60;
+  if (category === 2) return amount >= 70 && amount <= 110;
+  return category === 3 && amount >= 120;
+}
+
+$("category").addEventListener("change", setCategory);
+
+$("amount").addEventListener("input", () => {
+  selectedFlowerId = null;
+  renderFlowers();
 });
-async function showAdmin(){
- const {data:{user}}=await client.auth.getUser();
- const {data:allowed,error}=await client.rpc("is_raffle_admin");
- if(error||allowed!==true){await client.auth.signOut();$("loginStatus").textContent="Acesso negado: este e-mail não está autorizado pelos noivos.";return;}
- $("loginPanel").classList.add("hidden");$("adminPanel").classList.remove("hidden");$("adminWelcome").textContent="Sessão autorizada: "+user.email;await loadEntries();
+
+function renderFlowers() {
+  const box = $("flowers");
+  const query = $("searchFlower").value.toLocaleLowerCase("pt-BR");
+  const category = Number($("category").value);
+
+  box.replaceChildren();
+
+  const matching = flowers.filter(f =>
+    Number(f.category) === category &&
+    (f.name + " " + f.phrase).toLocaleLowerCase("pt-BR").includes(query)
+  );
+
+  matching.forEach(f => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "flower" +
+      (selectedFlowerId === f.id ? " selected" : "");
+    button.disabled = !f.available;
+
+    const name = document.createElement("strong");
+    name.textContent = f.name;
+
+    const phrase = document.createElement("small");
+    phrase.textContent = f.phrase;
+
+    const status = document.createElement("small");
+    status.textContent = f.available ? "Disponível" : "Indisponível";
+
+    button.append(name, phrase, status);
+
+    button.addEventListener("click", () => {
+      if (!f.available) return;
+
+      selectedFlowerId = f.id;
+      $("selectedFlower").textContent =
+        "Flor escolhida: " + f.name + " — " + f.phrase;
+
+      renderFlowers();
+    });
+
+    box.append(button);
+  });
+
+  if (!matching.length) {
+    box.textContent = "Nenhuma flor disponível encontrada nesta categoria.";
+  }
 }
-async function loadEntries(){
- $("adminStatus").textContent="Carregando...";
- const {data,error}=await client.from("raffle_entries").select("id,ticket_number,guest_name,message,amount,receipt_path,created_at,verified").order("ticket_number");
- if(error){$("adminStatus").textContent="Erro ao carregar participantes: "+error.message;return;}
- const tbody=$("entries");tbody.replaceChildren();
- for(const e of data){
-  const tr=document.createElement("tr");
-  const vals=[String(e.ticket_number),e.guest_name+(e.message?"\n"+e.message:""),"R$ "+Number(e.amount).toLocaleString("pt-BR",{minimumFractionDigits:2}),"", ""];
-  vals.forEach((v,i)=>{const td=document.createElement("td");td.style.whiteSpace="pre-wrap";td.textContent=v;tr.appendChild(td);});
-  const link= document.createElement("button");link.textContent="Abrir comprovante";link.addEventListener("click",async()=>{const {data,error}=await client.storage.from("receipts").createSignedUrl(e.receipt_path,60);if(error){$("adminStatus").textContent="Não foi possível abrir o comprovante.";return;}window.open(data.signedUrl,"_blank","noopener");});tr.children[3].appendChild(link);
-  const verify=document.createElement("button");verify.textContent=e.verified?"✓ Confirmado":"Marcar conferido";verify.disabled=!!e.verified;verify.addEventListener("click",async()=>{const {error}=await client.from("raffle_entries").update({verified:true}).eq("id",e.id);if(error){$("adminStatus").textContent="Falha ao atualizar: "+error.message;return;}await loadEntries();});tr.children[4].appendChild(verify);tbody.appendChild(tr);
- }
- $("adminStatus").textContent=data.length+" participante(s). Os números são únicos de 0 a 200.";
+
+async function loadFlowers() {
+  const { data, error } = await db.rpc("get_available_flowers");
+
+  if (error) {
+    $("flowers").textContent =
+      "Não foi possível carregar as flores: " + error.message;
+    return;
+  }
+
+  flowers = data || [];
+  renderFlowers();
 }
-$("refresh").addEventListener("click",loadEntries);
-$("logout").addEventListener("click",async()=>{await client.auth.signOut();$("adminPanel").classList.add("hidden");$("loginPanel").classList.remove("hidden");$("entries").replaceChildren();});
-client.auth.getSession().then(({data})=>{if(data.session){currentSession=data.session;showAdmin();}});
-</script></body></html>
+
+$("searchFlower").addEventListener("input", renderFlowers);
+
+$("copyPix").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(CONFIG.pixKey);
+    $("copyPix").textContent = "✓ Chave copiada!";
+  } catch {
+    $("publicStatus").textContent =
+      "Não foi possível copiar. Copie a chave exibida acima.";
+  }
+});
+
+$("submitEntry").addEventListener("click", async () => {
+  const status = $("publicStatus");
+  const file = $("receipt").files[0];
+  const name = $("guestName").value.trim();
+  const amount = Number($("amount").value);
+
+  status.textContent = "";
+
+  if (name.length < 3) {
+    status.textContent = "Informe seu nome completo.";
+    return;
+  }
+
+  if (!validAmount()) {
+    status.textContent =
+      "O valor não está dentro da faixa da categoria escolhida.";
+    return;
+  }
+
+  if (!selectedFlowerId) {
+    status.textContent = "Escolha uma flor disponível.";
+    return;
+  }
+
+  if (!file) {
+    status.textContent = "Anexe o comprovante Pix.";
+    return;
+  }
+
+  if (!["image/jpeg", "image/png", "application/pdf"].includes(file.type) ||
+      file.size > 5 * 1024 * 1024) {
+    status.textContent = "Use JPG, PNG ou PDF de até 5 MB.";
+    return;
+  }
+
+  $("submitEntry").disabled = true;
+  status.textContent = "Enviando inscrição e comprovante...";
+
+  try {
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const path = crypto.randomUUID() + "-" + safeName;
+
+    const upload = await db.storage.from("receipts").upload(path, file, {
+      contentType: file.type,
+      upsert: false
+    });
+
+    if (upload.error) throw upload.error;
+
+    const { data, error } = await db.rpc("submit_raffle_entry", {
+      p_guest_name: name,
+      p_message: $("message").value.trim() || null,
+      p_amount: amount,
+      p_flower_id: selectedFlowerId,
+      p_receipt_path: path
+    });
+
+    if (error) throw error;
+
+    const result = Array.isArray(data) ? data[0] : data;
+
+    status.textContent =
+      "Inscrição recebida para a flor " + result.flower_name +
+      ". " + result.flower_phrase +
+      "\nPagamento pendente de conferência pelos noivos.";
+
+    selectedFlowerId = null;
+    $("guestName").value = "";
+    $("message").value = "";
+    $("amount").value = "";
+    $("receipt").value = "";
+    $("selectedFlower").textContent = "Nenhuma flor selecionada.";
+
+    await loadFlowers();
+
+  } catch (error) {
+    status.textContent =
+      "Não foi possível concluir: " + error.message +
+      ". Atualize a página e verifique a inscrição antes de enviar novamente.";
+  } finally {
+    $("submitEntry").disabled = false;
+  }
+});
+
+$("login").addEventListener("click", async () => {
+  $("loginStatus").textContent = "Entrando...";
+
+  const { error } = await db.auth.signInWithPassword({
+    email: $("email").value.trim(),
+    password: $("password").value
+  });
+
+  if (error) {
+    $("loginStatus").textContent = "Erro: " + error.message;
+    return;
+  }
+
+  await showAdmin();
+});
+
+async function showAdmin() {
+  const { data: { user } } = await db.auth.getUser();
+  const { data, error } = await db.rpc("is_raffle_admin");
+
+  if (error || data !== true) {
+    await db.auth.signOut();
+    $("loginStatus").textContent =
+      "Acesso negado: e-mail não autorizado.";
+    return;
+  }
+
+  $("loginPanel").classList.add("hidden");
+  $("adminPanel").classList.remove("hidden");
+  $("welcome").textContent = "Sessão autorizada: " + user.email;
+
+  await loadEntries();
+  await showWinner();
+}
+
+async function loadEntries() {
+  $("adminStatus").textContent = "Carregando participantes...";
+
+  const { data, error } = await db
+    .from("raffle_entries")
+    .select("id,guest_name,message,amount,receipt_path,status,created_at,raffle_flowers(name,phrase)")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    $("adminStatus").textContent = "Erro: " + error.message;
+    return;
+  }
+
+  const tbody = $("entries");
+  tbody.replaceChildren();
+
+  for (const e of data || []) {
+    const tr = document.createElement("tr");
+
+    function addCell(value) {
+      const td = document.createElement("td");
+      td.style.whiteSpace = "pre-wrap";
+      td.textContent = value;
+      tr.append(td);
+      return td;
+    }
+
+    addCell(e.guest_name + (e.message ? "\n" + e.message : ""));
+    addCell((e.raffle_flowers?.name || "") + "\n" +
+            (e.raffle_flowers?.phrase || ""));
+    addCell(money(e.amount));
+
+    const receiptCell = document.createElement("td");
+    const open = document.createElement("button");
+    open.textContent = "Abrir";
+
+    open.addEventListener("click", async () => {
+      const { data, error } = await db.storage
+        .from("receipts")
+        .createSignedUrl(e.receipt_path, 60);
+
+      if (error) {
+        $("adminStatus").textContent = error.message;
+        return;
+      }
+
+      window.open(data.signedUrl, "_blank", "noopener");
+    });
+
+    receiptCell.append(open);
+    tr.append(receiptCell);
+
+    addCell(e.status === "verified" ? "Confirmado" :
+            e.status === "rejected" ? "Rejeitado" : "Pendente");
+
+    const actions = document.createElement("td");
+
+    if (e.status === "pending") {
+      for (const [label, nextStatus] of [
+        ["Confirmar Pix", "verified"],
+        ["Rejeitar", "rejected"]
+      ]) {
+        const button = document.createElement("button");
+        button.textContent = label;
+        button.style.margin = "2px";
+
+        button.addEventListener("click", async () => {
+          const { error } = await db.rpc("review_raffle_entry", {
+            p_entry_id: e.id,
+            p_new_status: nextStatus
+          });
+
+          if (error) {
+            $("adminStatus").textContent = error.message;
+            return;
+          }
+
+          await loadEntries();
+          await loadFlowers();
+        });
+
+        actions.append(button);
+      }
+    }
+
+    tr.append(actions);
+    tbody.append(tr);
+  }
+
+  $("adminStatus").textContent = (data || []).length + " inscrição(ões).";
+}
+
+async function showWinner() {
+  const { data, error } = await db.rpc("get_raffle_winner");
+
+  if (error || !data || !data.length) {
+    $("winner").classList.add("hidden");
+    return;
+  }
+
+  const w = data[0];
+  renderWinner(w.guest_name, w.flower_name, w.flower_phrase, w.drawn_at);
+}
+
+function renderWinner(name, flower, phrase, date) {
+  const box = $("winner");
+  box.classList.remove("hidden");
+  box.replaceChildren();
+
+  for (const [tag, text] of [
+    ["h2", "🌟 Ganhador(a) do sorteio!"],
+    ["strong", flower],
+    ["p", name],
+    ["p", phrase],
+    ["p", "Sorteado em " + new Date(date).toLocaleString("pt-BR")]
+  ]) {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    box.append(el);
+  }
+}
+
+$("draw").addEventListener("click", async () => {
+  if (!confirm("Deseja realizar o sorteio? O resultado será definitivo.")) {
+    return;
+  }
+
+  $("draw").disabled = true;
+  $("adminStatus").textContent = "Realizando sorteio...";
+
+  const { data, error } = await db.rpc("draw_raffle_winner");
+
+  if (error) {
+    $("adminStatus").textContent = "Erro no sorteio: " + error.message;
+    $("draw").disabled = false;
+    return;
+  }
+
+  const result = Array.isArray(data) ? data[0] : data;
+
+  if (result) {
+    renderWinner(
+      result.guest_name,
+      result.flower_name,
+      result.flower_phrase,
+      result.drawn_at
+    );
+    $("adminStatus").textContent = "Resultado registrado no banco.";
+  }
+});
+
+$("refresh").addEventListener("click", async () => {
+  await loadEntries();
+  await loadFlowers();
+  await showWinner();
+});
+
+$("logout").addEventListener("click", async () => {
+  await db.auth.signOut();
+  $("adminPanel").classList.add("hidden");
+  $("loginPanel").classList.remove("hidden");
+  $("entries").replaceChildren();
+});
+
+db.auth.getSession().then(({ data }) => {
+  if (data.session) showAdmin();
+});
+
+setCategory();
+loadFlowers();
+</script>
+</body>
+</html>
